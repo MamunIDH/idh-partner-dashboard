@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDH Partner Dashboard — Annual Report 2025</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/chartjs-plugin-datalabels/2.2.0/chartjs-plugin-datalabels.min.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --idh-dark:    #045242;
+    --idh-navy:    #084078;
+    --idh-mid:     #2a7d5e;
+    --idh-light:   #7aa898;
+    --idh-pale:    #b5d4c8;
+    --idh-faint:   #d8eae5;
+    --idh-bg:      #f0f6f4;
+    --idh-text:    #1a3a30;
+    --idh-muted:   #4a7060;
+    --idh-border:  #cdddd8;
+    --idh-grid:    rgba(4,82,66,0.07);
+  }
+
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--idh-bg);
+    padding: 24px;
+    color: var(--idh-text);
+    min-width: 900px;
+  }
+
+  /* ── Header ───────────────────────────────────── */
+  .hdr {
+    background: var(--idh-dark);
+    color: #fff;
+    border-radius: 8px;
+    padding: 16px 24px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .hdr h1  { font-size: 18px; font-weight: 700; }
+  .hdr p   { font-size: 11px; opacity: .7; margin-top: 3px; }
+  .hdr-logo { font-size: 26px; font-weight: 800; color: #7ecfb5; letter-spacing: .06em; }
+
+  /* ── Panels ───────────────────────────────────── */
+  .panel {
+    background: #fff;
+    border-radius: 8px;
+    border: 1px solid var(--idh-border);
+    padding: 14px 16px;
+  }
+  .ptitle {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--idh-dark);
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    margin-bottom: 10px;
+  }
+
+  /* ── Grid rows ────────────────────────────────── */
+  .row1 { display: grid; grid-template-columns: 1fr 0.5fr 1fr;      gap: 12px; margin-bottom: 12px; }
+  .row2 { display: grid; grid-template-columns: 0.6fr 1.4fr;         gap: 12px; margin-bottom: 12px; }
+  .row3 { display: grid; grid-template-columns: 1fr 1fr 1fr;         gap: 12px; }
+
+  /* ── KPI panel ────────────────────────────────── */
+  .kpi-wrap { display: flex; flex-direction: column; justify-content: center; height: 100%; }
+  .kpi-item { display: flex; flex-direction: column; align-items: center; padding: 10px 8px; }
+  .kpi-lbl  { font-size: 10px; font-weight: 700; color: var(--idh-muted); text-transform: uppercase; letter-spacing: .05em; margin-bottom: 2px; }
+  .kpi-val  { font-size: 30px; font-weight: 800; color: var(--idh-dark); line-height: 1.1; }
+  .kpi-sep  { height: 1px; background: var(--idh-border); margin: 0 20px; }
+
+  /* ── Legend ───────────────────────────────────── */
+  .lgd { display: flex; flex-wrap: wrap; gap: 4px 10px; justify-content: center; margin-bottom: 8px; }
+  .li  { display: flex; align-items: center; gap: 4px; font-size: 10px; color: var(--idh-muted); }
+  .ld  { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
+
+  /* ── Chart containers ─────────────────────────── */
+  .cw { position: relative; width: 100%; }
+
+  /* ── Footer ───────────────────────────────────── */
+  .footer {
+    text-align: center;
+    font-size: 10px;
+    color: var(--idh-muted);
+    margin-top: 14px;
+    opacity: .7;
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="hdr">
+  <div>
+    <h1>IDH Partner Network — Annual Report 2025</h1>
+    <p>Partner landscape overview · All Business Units · All Clusters · All Impact Themes</p>
+  </div>
+  <div class="hdr-logo">IDH</div>
+</div>
+
+<!-- Row 1: Type | KPIs | BU -->
+<div class="row1">
+
+  <div class="panel">
+    <p class="ptitle">Partner by their type</p>
+    <div class="lgd">
+      <span class="li"><span class="ld" style="background:#045242"></span>Supporting actor</span>
+      <span class="li"><span class="ld" style="background:#084078"></span>Value chain actor</span>
+      <span class="li"><span class="ld" style="background:#2a7d5e"></span>Regulatory actor</span>
+      <span class="li"><span class="ld" style="background:#7aa898"></span>Others</span>
+      <span class="li"><span class="ld" style="background:#b5d4c8"></span>Specialised</span>
+    </div>
+    <div class="cw" style="height:200px"><canvas id="c1" role="img" aria-label="Supporting actor 50%, Value chain actor 28%, Regulatory actor 11%, Others 5%, Specialised 2%"></canvas></div>
+  </div>
+
+  <div class="panel">
+    <div class="kpi-wrap">
+      <div class="kpi-item"><p class="kpi-lbl">Total Partners</p><p class="kpi-val">1,175</p></div>
+      <div class="kpi-sep"></div>
+      <div class="kpi-item"><p class="kpi-lbl">Countries Covered</p><p class="kpi-val">77</p></div>
+      <div class="kpi-sep"></div>
+      <div class="kpi-item"><p class="kpi-lbl">Dutch Partners</p><p class="kpi-val">178</p></div>
+      <div class="kpi-sep"></div>
+      <div class="kpi-item"><p class="kpi-lbl">Implementing Partners</p><p class="kpi-val">9</p></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <p class="ptitle">Partner by BU</p>
+    <div class="cw" style="height:240px"><canvas id="c2" role="img" aria-label="Agri Commodity 553, T&M 246, Landscapes 240, VCT 125, Landscape 71, IDH Investment 31"></canvas></div>
+  </div>
+
+</div>
+
+<!-- Row 2: Scale | Cluster -->
+<div class="row2">
+
+  <div class="panel">
+    <p class="ptitle">Partner by Scale of Operation</p>
+    <div class="lgd">
+      <span class="li"><span class="ld" style="background:#045242"></span>Others</span>
+      <span class="li"><span class="ld" style="background:#084078"></span>Multinational</span>
+      <span class="li"><span class="ld" style="background:#2a7d5e"></span>SME</span>
+      <span class="li"><span class="ld" style="background:#7aa898"></span>Government</span>
+      <span class="li"><span class="ld" style="background:#b5d4c8"></span>n.a. / Other</span>
+    </div>
+    <div class="cw" style="height:200px"><canvas id="c3" role="img" aria-label="Others 32%, Multinational 31%, SME 19%, Government 10%, n.a. 5%, Exporter 3%"></canvas></div>
+  </div>
+
+  <div class="panel">
+    <p class="ptitle">Partner by Cluster</p>
+    <div class="cw" style="height:272px"><canvas id="c4" role="img" aria-label="Sector Initiative 343, PPI 222, VCT 126, Material 119, Farmfit Fund 99, Coffee new 99, Cocoa 85, Apparel 74, LABS 55, Tea 40"></canvas></div>
+  </div>
+
+</div>
+
+<!-- Row 3: Role | Engagement | Impact Theme -->
+<div class="row3">
+
+  <div class="panel">
+    <p class="ptitle">Partner by their role</p>
+    <div class="lgd">
+      <span class="li"><span class="ld" style="background:#045242"></span>Success Partner</span>
+      <span class="li"><span class="ld" style="background:#084078"></span>Influencer/Amplifier</span>
+      <span class="li"><span class="ld" style="background:#b5d4c8"></span>(Blank)</span>
+      <span class="li"><span class="ld" style="background:#2a7d5e"></span>All three</span>
+      <span class="li"><span class="ld" style="background:#7aa898"></span>Ambassadors</span>
+    </div>
+    <div class="cw" style="height:180px"><canvas id="c5" role="img" aria-label="Success Partner 54%, Influencer/Amplifier 24%, Blank 11%, All three 6%, Ambassadors 5%"></canvas></div>
+  </div>
+
+  <div class="panel">
+    <p class="ptitle">Partner based on their engagement</p>
+    <div class="lgd">
+      <span class="li"><span class="ld" style="background:#045242"></span>Outcome (strategic)</span>
+      <span class="li"><span class="ld" style="background:#084078"></span>Role (operational)</span>
+      <span class="li"><span class="ld" style="background:#2a7d5e"></span>Both</span>
+      <span class="li"><span class="ld" style="background:#b5d4c8"></span>(Blank)</span>
+    </div>
+    <div class="cw" style="height:180px"><canvas id="c6" role="img" aria-label="Outcome strategic 38%, Role operational 33%, Both 18%, Blank 11%"></canvas></div>
+  </div>
+
+  <div class="panel">
+    <p class="ptitle">Partner by the impact theme</p>
+    <div class="lgd">
+      <span class="li"><span class="ld" style="background:#045242"></span>Multiple</span>
+      <span class="li"><span class="ld" style="background:#2a7d5e"></span>Better Environment</span>
+      <span class="li"><span class="ld" style="background:#084078"></span>Better Job</span>
+      <span class="li"><span class="ld" style="background:#7aa898"></span>Better Income</span>
+      <span class="li"><span class="ld" style="background:#b5d4c8"></span>(Blank)</span>
+    </div>
+    <div class="cw" style="height:180px"><canvas id="c7" role="img" aria-label="Multiple 55%, Better Environment 13%, Better Job 12%, Better Income 7%, Blank 11%"></canvas></div>
+  </div>
+
+</div>
+
+<p class="footer">IDH — The Sustainable Trade Initiative · Data source: Partner List AR2025 · All figures represent distinct partner organisations</p>
+
+<script>
+Chart.register(ChartDataLabels);
+
+const C = {
+  d1:'#045242', d2:'#084078', d3:'#2a7d5e',
+  l1:'#7aa898', l2:'#b5d4c8', l3:'#d8eae5',
+  grid:'rgba(4,82,66,0.07)', tick:'#4a7060'
+};
+
+// Doughnut label plugin — percent inside slice
+const sliceLabel = {
+  id: 'sliceLabel',
+  afterDatasetDraw(chart) {
+    const { ctx, data } = chart;
+    const total = data.datasets[0].data.reduce((a,b)=>a+b,0);
+    chart.getDatasetMeta(0).data.forEach((arc, i) => {
+      const val = data.datasets[0].data[i];
+      const pct = Math.round(val * 100 / total);
+      if (pct < 5) return;
+      const angle = (arc.startAngle + arc.endAngle) / 2;
+      const r = (arc.outerRadius + arc.innerRadius) / 2;
+      const x = arc.x + Math.cos(angle) * r;
+      const y = arc.y + Math.sin(angle) * r;
+      ctx.save();
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 10px Segoe UI, Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(pct + '%', x, y);
+      ctx.restore();
+    });
+  }
+};
+Chart.register(sliceLabel);
+
+function donut(id, data, labels, colors) {
+  new Chart(document.getElementById(id), {
+    type: 'doughnut',
+    data: { labels, datasets:[{ data, backgroundColor: colors, borderWidth: 2, borderColor: '#fff' }] },
+    options: {
+      responsive: true, maintainAspectRatio: false, cutout: '55%',
+      plugins: {
+        legend: { display: false },
+        datalabels: { display: false },
+        tooltip: { callbacks: { label: ctx => {
+          const t = ctx.dataset.data.reduce((a,b)=>a+b,0);
+          const pct = Math.round(ctx.parsed*100/t);
+          return ` ${ctx.label}: ${ctx.raw.toLocaleString()} (${pct}%)`;
+        }}}
+      }
+    }
+  });
+}
+
+function hbar(id, data, labels, colors, max) {
+  new Chart(document.getElementById(id), {
+    type: 'bar',
+    data: { labels, datasets:[{ data, backgroundColor: colors, borderWidth: 0, borderRadius: 3 }] },
+    options: {
+      indexAxis: 'y', responsive: true, maintainAspectRatio: false,
+      plugins: {
+        legend: { display: false },
+        datalabels: {
+          display: true, anchor: 'end', align: 'end', clamp: true,
+          color: C.d1, font: { size: 10, weight: '700' },
+          formatter: v => v.toLocaleString()
+        },
+        tooltip: { callbacks: { label: ctx => ` ${ctx.raw.toLocaleString()} partners` } }
+      },
+      layout: { padding: { right: 32 } },
+      scales: {
+        x: { grid: { color: C.grid }, ticks: { color: C.tick, font:{size:10} }, max },
+        y: { grid: { display: false }, ticks: { color: C.tick, font:{size:10} } }
+      }
+    }
+  });
+}
+
+// Build all charts
+donut('c1',
+  [744, 391, 159, 62, 33],
+  ['Supporting actor','Value chain actor','Regulatory actor','Others','Specialised'],
+  [C.d1, C.d2, C.d3, C.l1, C.l2]
+);
+
+hbar('c2',
+  [553, 246, 240, 125, 71, 31],
+  ['Agri Commodity','T&M','Landscapes','VCT','Landscape','IDH Investment…'],
+  [C.d1, C.d2, C.d3, C.d3, C.l1, C.l1], 630
+);
+
+donut('c3',
+  [447, 452, 275, 150, 74],
+  ['Others','Multinational Enterprise','SME','Government','n.a. / Other'],
+  [C.d1, C.d2, C.d3, C.l1, C.l2]
+);
+
+hbar('c4',
+  [343, 222, 126, 119, 99, 99, 85, 74, 55, 40, 9, 9],
+  ['Sector Initiative','PPI','VCT','Material','Farmfit Fund & Inv.','Coffee new','Cocoa','Apparel','LABS','Tea','Farmfit','Sourceup'],
+  [C.d1,C.d2,C.d3,C.d3,C.d3,C.d2,C.d2,C.d2,C.d3,C.l1,C.l1,C.l1], 390
+);
+
+donut('c5',
+  [733, 354, 146, 83, 60],
+  ['Success Partner','Influencer/Amplifier','(Blank)','All three','Ambassadors'],
+  [C.d1, C.d2, C.l2, C.d3, C.l1]
+);
+
+donut('c6',
+  [526, 436, 254, 160],
+  ['Outcome (strategic) partnerships','Role (operational) partnerships','Both','(Blank)'],
+  [C.d1, C.d2, C.d3, C.l2]
+);
+
+donut('c7',
+  [759, 201, 164, 85, 155, 4],
+  ['Multiple','Better Environment','Better Job','Better Income','(Blank)','Gender Equality'],
+  [C.d1, C.d3, C.d2, C.l1, C.l2, C.l3]
+);
+</script>
+</body>
+</html>
